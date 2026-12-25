@@ -21,7 +21,7 @@
 # Contains only Python and minimal dependencies.
 # Size: ~50MB
 # =============================================================================
-FROM python:3.15-alpine@sha256:0f9552bb28711333da16915ec146f5e6bb44a7fdac9ced15dc17c2e0206346dd AS runtime
+FROM python:3.15-alpine@sha256:13776e2caf0d34b5e76aedb7cec8682d4912b694e2cfda15ec7391124c1d211b AS runtime
 
 LABEL maintainer="docker-sandbox"
 LABEL description="Sandbox runtime image with Python 3.14 on Alpine (minimal)"
@@ -47,7 +47,7 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
 # Base: golang:1.26-alpine official image includes Go 1.26 on Alpine Linux
 # Python is installed from Alpine repository to match runtime image version
 # =============================================================================
-FROM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS builder
+FROM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS builder
 
 LABEL maintainer="docker-sandbox"
 LABEL description="Sandbox builder image with Python 3.14, Go 1.26, and testing tools"
